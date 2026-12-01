@@ -777,7 +777,7 @@ const MembresAdmin: React.FC = () => (
   <>
     <Entete
       titre="Organisations membres"
-      amorce="L’annuaire des neuf organisations du réseau, renseigné à partir de la fiche de collecte."
+      amorce="L’annuaire des organisations membres du réseau, renseigné à partir de la fiche de collecte."
     />
     <Bloc className="mb-6">
       <p className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">

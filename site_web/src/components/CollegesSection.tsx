@@ -4,7 +4,7 @@ import { Cadence, CadenceItem, Reveal } from './Reveal';
 import { MEMBER_ORGANIZATIONS } from './MemberLogos';
 import { Lien } from '../router';
 
-/** Les neuf membres sont visibles sur l’accueil ; leurs fiches restent dans l’annuaire. */
+/** Les membres sont visibles sur l’accueil ; leurs fiches restent dans l’annuaire. */
 export const CollegesSection: React.FC = () => {
   const membres = MEMBER_ORGANIZATIONS.filter((m) => m.category !== 'Partenaire Stratégique');
   const [membreSelectionne, setMembreSelectionne] = useState<string | null>(null);

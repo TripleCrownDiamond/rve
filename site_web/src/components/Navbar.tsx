@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Logo } from './Logo.tsx';
 import {
-  ArrowRight,
   BookOpen,
   Briefcase,
   CalendarDays,
@@ -33,8 +32,7 @@ interface NavbarProps {
  * répondant à une question : qui est ce réseau, ce qu'il fait, ce qu'il met
  * à disposition. Un menu à trois entrées se parcourt d'un coup d'œil.
  *
- * Chaque enfant porte une ligne de détail : dans un déroulant, un libellé
- * seul oblige souvent à cliquer pour savoir ce qu'on va trouver.
+ * Chaque famille ouvre une liste compacte de liens.
  */
 
 interface Entree {
@@ -44,20 +42,10 @@ interface Entree {
   icone: React.ElementType;
 }
 
-interface Encart {
-  titre: string;
-  texte: string;
-  vers: string;
-  action: string;
-  image: string;
-}
-
 interface Famille {
   label: string;
   vers: string;
   enfants: Entree[];
-  /** Colonne de droite du méga menu : une porte d'entrée, pas un lien de plus. */
-  encart?: Encart;
 }
 
 const FAMILLES: Famille[] = [
@@ -71,13 +59,6 @@ const FAMILLES: Famille[] = [
       { label: 'Organigramme', vers: '/organigramme', detail: 'Qui décide, qui contrôle, qui exécute', icone: Network },
       { label: 'Gouvernance', vers: '/gouvernance', detail: 'Les quatre organes statutaires', icone: Landmark },
     ],
-    encart: {
-      titre: 'Des organisations, une seule voix',
-      texte: 'Les organisations membres mettent leurs expériences en commun.',
-      vers: '/membres',
-      action: 'Découvrir les membres',
-      image: '/assets/img/hero/wa-32.jpg',
-    },
   },
   {
     label: 'Nos actions',
@@ -88,13 +69,6 @@ const FAMILLES: Famille[] = [
       { label: 'Actualités', vers: '/actions', detail: 'Articles et comptes rendus', icone: Newspaper },
       { label: 'Agenda', vers: '/agenda', detail: 'Activités et rendez-vous confirmés', icone: CalendarDays },
     ],
-    encart: {
-      titre: 'Renforcer, plaider, coordonner',
-      texte: 'Les moyens d’action que les statuts assignent au réseau.',
-      vers: '/actions',
-      action: 'Voir les actions',
-      image: '/assets/img/hero/IMG_4809.jpg',
-    },
   },
   {
     label: 'Ressources',
@@ -103,13 +77,6 @@ const FAMILLES: Famille[] = [
       { label: 'Galerie photo', vers: '/galerie', detail: 'Rencontres, formations et ateliers en images', icone: Images },
       { label: 'Documents et publications', vers: '/ressources', detail: 'Rapports, études, notes de plaidoyer', icone: FileText },
     ],
-    encart: {
-      titre: 'La galerie du réseau',
-      texte: 'Les photographies des activités menées avec les organisations membres.',
-      vers: '/galerie',
-      action: 'Ouvrir la galerie',
-      image: '/assets/img/hero/clm-32.jpg',
-    },
   },
   {
     label: 'S’engager',
@@ -120,13 +87,6 @@ const FAMILLES: Famille[] = [
       { label: 'Opportunités', vers: '/opportunites', detail: 'Emplois, appels d’offres, candidatures', icone: Briefcase },
       { label: 'Adhésion', vers: '/adhesion', detail: 'Présenter une organisation au réseau', icone: UserRound },
     ],
-    encart: {
-      titre: 'Soutenir le réseau',
-      texte: 'Former, plaider, appuyer les initiatives locales des organisations membres.',
-      vers: '/don',
-      action: 'Faire un don',
-      image: '/assets/img/hero/IMG_4811.jpg',
-    },
   },
 ];
 
@@ -163,7 +123,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
     };
   }, [deroulant]);
 
-  const familleOuverte = FAMILLES.find((f) => f.label === deroulant) || null;
   const opaque = true;
 
   return (
@@ -227,7 +186,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
             return (
               <div
                 key={famille.label}
+                className="relative"
                 onMouseEnter={() => setDeroulant(famille.label)}
+                onMouseLeave={() => setDeroulant(null)}
               >
                 <button
                   type="button"
@@ -258,7 +219,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                     } ${opaque ? 'bg-rve-green' : 'bg-white'}`}
                   />
                 </button>
-
+                {ouvert && (
+                  <ul className={`absolute top-full z-10 min-w-56 overflow-hidden rounded-carte border border-line bg-surface-raised py-2 shadow-lg ${famille.label === 'S’engager' ? 'right-0' : 'left-0'}`}>
+                    {famille.enfants.map((enfant) => (
+                      <li key={enfant.vers + enfant.label}>
+                        <Lien
+                          vers={enfant.vers}
+                          onClick={() => setDeroulant(null)}
+                          aria-current={racine === enfant.vers ? 'page' : undefined}
+                          className={`block px-4 py-2.5 text-sm transition-colors hover:bg-surface-sunken hover:text-rve-green-ink ${
+                            racine === enfant.vers ? 'font-semibold text-rve-green-ink' : 'text-ink'
+                          }`}
+                        >
+                          {enfant.label}
+                        </Lien>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             );
           })}
@@ -283,107 +261,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
             Faire un don
           </Lien>
         </div>
-
-        {/* Panneau rendu une seule fois et aligné sur le conteneur de
-            l'en-tête. Centré sur son bouton, il débordait hors de l'écran
-            pour la première et la dernière famille. */}
-        {familleOuverte && familleOuverte.enfants.length > 0 && (
-          <div className="absolute inset-x-0 top-full pt-3">
-                    <div className="overflow-hidden rounded-carte border border-line bg-surface shadow-xl">
-                      <div className="grid gap-0 md:grid-cols-5">
-                        <div className="p-5 md:col-span-3 lg:p-7">
-                          <div className="mb-4 flex items-center justify-between gap-4 border-b border-line pb-4">
-                            <p className="font-display text-lg font-bold text-ink">{familleOuverte.label}</p>
-                            <Lien vers={familleOuverte.vers} onClick={() => setDeroulant(null)} className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-rve-green-ink hover:underline">
-                              Vue d’ensemble <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                            </Lien>
-                          </div>
-                        <ul className="grid gap-2 sm:grid-cols-2">
-                          {familleOuverte.enfants.map((enfant) => {
-                            const Icone = enfant.icone;
-                            const courant = racine === enfant.vers;
-                            return (
-                              <li key={enfant.vers + enfant.label}>
-                                <Lien
-                                  vers={enfant.vers}
-                                  onClick={() => setDeroulant(null)}
-                                  aria-current={courant ? 'page' : undefined}
-                                  className={`group/item flex items-start gap-4 rounded-carte p-3.5 transition-colors duration-150 hover:bg-surface-sunken ${
-                                    courant ? 'bg-surface-sunken' : ''
-                                  }`}
-                                >
-                                  <span
-                                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] border transition-colors duration-150 ${
-                                      courant
-                                        ? 'border-rve-green/30 bg-rve-green/10'
-                                        : 'border-line bg-surface'
-                                    }`}
-                                  >
-                                    <Icone
-                                      className="h-[1.125rem] w-[1.125rem] text-rve-green"
-                                      aria-hidden="true"
-                                    />
-                                  </span>
-                                  <span className="min-w-0">
-                                    <span
-                                      className={`flex items-center gap-1.5 text-sm font-semibold ${
-                                        courant ? 'text-rve-green-ink' : 'text-ink'
-                                      }`}
-                                    >
-                                      {enfant.label}
-                                      <ArrowRight
-                                        className="h-3.5 w-3.5 opacity-0 transition-[opacity,transform] duration-150 group-hover/item:translate-x-0.5 group-hover/item:opacity-100"
-                                        aria-hidden="true"
-                                      />
-                                    </span>
-                                    <span className="mt-0.5 block text-[0.8125rem] leading-relaxed text-ink-muted">
-                                      {enfant.detail}
-                                    </span>
-                                  </span>
-                                </Lien>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                        </div>
-
-                        {familleOuverte.encart && (
-                          <Lien
-                            vers={familleOuverte.encart.vers}
-                            onClick={() => setDeroulant(null)}
-                            className="group/encart relative flex min-h-[13rem] flex-col justify-end overflow-hidden bg-night-deep p-6 md:col-span-2"
-                          >
-                            <img
-                              src={familleOuverte.encart.image}
-                              alt=""
-                              aria-hidden="true"
-                              loading="lazy"
-                              className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover/encart:scale-105"
-                            />
-                            {/* Voile à 68 % : §04 impose au moins 40 % dès
-                                qu'un texte se pose sur une photographie. */}
-                            <span className="absolute inset-0 bg-night-deep/68" />
-                            <span className="relative">
-                              <span className="block font-display text-base font-bold leading-snug text-white">
-                                {familleOuverte.encart.titre}
-                              </span>
-                              <span className="mt-2 block text-[0.8125rem] leading-relaxed text-white/80">
-                                {familleOuverte.encart.texte}
-                              </span>
-                              <span className="mt-4 inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-white">
-                                {familleOuverte.encart.action}
-                                <ArrowRight
-                                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover/encart:translate-x-0.5"
-                                  aria-hidden="true"
-                                />
-                              </span>
-                            </span>
-                          </Lien>
-                        )}
-                      </div>
-                    </div>
-          </div>
-        )}
 
         <button
           onClick={() => setMenuOuvert(!menuOuvert)}

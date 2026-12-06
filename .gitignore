@@ -48,3 +48,6 @@ _planche_actifs.html
 site_web/apercu-*
 site_web/Apercu_*
 12_MOTION_LOGO/
+
+# Photos brutes en attente de traitement
+_PHOTOS_A_TRAITER/

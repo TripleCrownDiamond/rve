@@ -117,7 +117,7 @@ export const MEMBER_ORGANIZATIONS: MemberOrg[] = [
     description: 'Association féministe engagée contre les inégalités de genre et les violences faites aux femmes et aux filles. Elle mène des campagnes de sensibilisation, des actions de plaidoyer et des services de protection.',
     focus: 'Droits des femmes et des filles, DSSR, lutte contre les violences, leadership, réinsertion et résilience climatique',
     zone: 'Bénin, principalement les quatre départements du Nord', address: 'Parakou, Albarika, Carrefour Kilombo', email: 'fjadamazone@gmail.com', phone: '+229 01 58 20 11 12', website: 'https://fjadamazones.org/', profileComplete: true,
-    socials: [{ label: 'Facebook', url: 'https://www.facebook.com/share/1PEYHR5ab5/' }, { label: 'LinkedIn', url: 'https://www.linkedin.com/company/fjadbenin/' }, { label: 'TikTok', url: 'https://www.tiktok.com/@fjad.amazones' }, { label: 'YouTube', url: 'https://www.youtube.com/@fjadamazones' }, { label: 'X', url: 'https://x.com/FjadAmazones' }], contactPerson: 'Bénédicta ALOAKINNOU', contactRole: 'Présidente',
+    socials: [{ label: 'Facebook', url: 'https://www.facebook.com/share/1PEYHR5ab5/' }, { label: 'LinkedIn', url: 'https://www.linkedin.com/company/fjadbenin/' }, { label: 'TikTok', url: 'https://www.tiktok.com/@fjad.amazones' }, { label: 'YouTube', url: 'https://www.youtube.com/@fjadamazones' }, { label: 'X', url: 'https://x.com/FjadAmazones' }], contactPerson: 'Madeleine GAOUE', contactRole: 'Directrice Exécutive',
     logo: <LocalLogo src="/assets/logos/fjad.jpg" alt="Logo FJAD" />,
   },
   {

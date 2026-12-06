@@ -61,9 +61,25 @@ export const PageEquipe: React.FC = () => {
                     <CadenceItem key={organe.id + poste.id} as="li">
                       <article className="flex h-full flex-col rounded-carte border border-line bg-white p-5">
                         <div className="flex items-start gap-3">
-                          <span className="rve-gsap-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-rest text-rve-green-deep">
-                            <UserRound className="h-5 w-5" aria-hidden="true" />
-                          </span>
+                          {/* Le portrait remplace l'icône quand la personne
+                              en poste en a transmis un. L'icône reste pour
+                              les postes sans photo, afin que la rangée garde
+                              le même gabarit. */}
+                          {poste.portrait ? (
+                            <img
+                              src={poste.portrait}
+                              alt=""
+                              aria-hidden="true"
+                              width={44}
+                              height={44}
+                              loading="lazy"
+                              className="h-11 w-11 shrink-0 rounded-full object-cover"
+                            />
+                          ) : (
+                            <span className="rve-gsap-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-rest text-rve-green-deep">
+                              <UserRound className="h-5 w-5" aria-hidden="true" />
+                            </span>
+                          )}
                           <div className="min-w-0">
                             <p className="font-display text-sm font-bold leading-snug text-ink">
                               {poste.intitule}

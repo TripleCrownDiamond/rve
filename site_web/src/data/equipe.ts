@@ -4,10 +4,13 @@
  * Deux ensembles distincts, qu'il ne faut pas confondre :
  *
  *  · ORGANES    — les quatre organes statutaires et les postes qui les
- *                 composent (articles 20 à 32). Les postes existent, leurs
- *                 titulaires ne sont pas encore communiqués : `titulaire`
- *                 reste vide et l'interface l'affiche comme tel. Inventer un
- *                 nom sur un site public serait une faute, pas un remplissage.
+ *                 composent (articles 20 à 32). Les intitulés restent ceux
+ *                 des statuts, même lorsque la personne en poste porte un
+ *                 titre d'usage différent : c'est le poste qui est décrit,
+ *                 pas la fiche de la personne. `titulaire` reste vide tant
+ *                 que le réseau n'a pas communiqué le nom, et l'interface
+ *                 l'affiche comme tel. Inventer un nom sur un site public
+ *                 serait une faute, pas un remplissage.
  *
  *  · PERSONNES  — les points focaux des organisations membres, repris de la
  *                 fiche de collecte. Ceux-là sont documentés.
@@ -18,6 +21,8 @@ export interface Poste {
   intitule: string;
   /** Vide tant que le réseau n'a pas communiqué le nom. */
   titulaire: string;
+  /** Portrait de la personne en poste, quand elle en a transmis un. */
+  portrait?: string;
   mission: string;
 }
 
@@ -73,7 +78,7 @@ export const ORGANES: Organe[] = [
       'Représenter le réseau auprès des pouvoirs publics',
     ],
     postes: [
-      { id: 'presidente', intitule: 'Présidente', titulaire: '', mission: 'Garante de la bonne marche du réseau, elle le représente dans tous les actes de la vie civile, convoque et préside les sessions, et ordonne les dépenses.' },
+      { id: 'presidente', intitule: 'Présidente', titulaire: 'Sa Majesté Adjignon GUINLITODJI NATABOU', portrait: '/assets/img/equipe/adjignon-natabou.jpg', mission: 'Garante de la bonne marche du réseau, elle le représente dans tous les actes de la vie civile, convoque et préside les sessions, et ordonne les dépenses.' },
       { id: 'vice-presidente', intitule: 'Vice-Présidente chargée du partenariat et de la mobilisation de ressources', titulaire: '', mission: 'Elle supplée la Présidente, assure la mobilisation de ressources externes, développe les partenariats et mène la veille sur les opportunités.' },
       { id: 'secretaire-generale', intitule: 'Secrétaire Générale', titulaire: '', mission: 'Dépositaire des archives, elle tient la correspondance, prépare l’ordre du jour avec la Présidente et présente le rapport d’activités à l’Assemblée Générale.' },
       { id: 'tresoriere-generale', intitule: 'Trésorière Générale', titulaire: '', mission: 'Chargée de la collecte et de la supervision des fonds, elle présente le rapport financier au Conseil d’Administration et à l’Assemblée Générale.' },
@@ -118,9 +123,9 @@ export const ORGANES: Organe[] = [
       'Rendre compte des actions menées',
     ],
     postes: [
-      { id: 'secretaire-executive', intitule: 'Secrétaire Exécutive', titulaire: '', mission: 'Elle planifie, coordonne, supervise et rend compte de l’ensemble des actions du programme annuel, et fait le lien entre gouvernance, partenaires et terrain.' },
+      { id: 'secretaire-executive', intitule: 'Secrétaire Exécutive', titulaire: 'Ruth EDOH', mission: 'Elle planifie, coordonne, supervise et rend compte de l’ensemble des actions du programme annuel, et fait le lien entre gouvernance, partenaires et terrain.' },
       { id: 'communication', intitule: 'Chargé·e de communication et plaidoyer', titulaire: '', mission: 'Production et diffusion des contenus du réseau, appui aux actions de plaidoyer.' },
-      { id: 'administration', intitule: 'Assistant·e administratif·ve, financier·e et logistique', titulaire: '', mission: 'Gestion administrative courante, suivi financier et organisation logistique des activités.' },
+      { id: 'administration', intitule: 'Assistant·e administratif·ve, financier·e et logistique', titulaire: 'SOULE Rafiatou', mission: 'Gestion administrative courante, suivi financier et organisation logistique des activités.' },
     ],
   },
 ];
@@ -147,7 +152,7 @@ export interface Personne {
  * ici plutôt qu'une fiche vide.
  */
 export const PERSONNES: Personne[] = [
-  { id: 'benedicta-aloakinnou', nom: 'Bénédicta ALOAKINNOU', fonction: 'Présidente', organisation: 'fjad' },
+  { id: 'madeleine-gaoue', nom: 'Madeleine GAOUE', fonction: 'Directrice Exécutive', organisation: 'fjad' },
   { id: 'reine-adjignon-natabou', nom: 'Sa Majesté Reine GUINLITODJI ADJIGNON NATABOU', fonction: 'Présidente', organisation: 'fran' },
   { id: 'pauline-conde', nom: 'Pauline CONDE', fonction: 'Directrice exécutive', organisation: 'fadec' },
   { id: 'odry-agbessi', nom: 'Dr Odry F. AGBESSI', fonction: 'Présidente', organisation: 'via-me' },

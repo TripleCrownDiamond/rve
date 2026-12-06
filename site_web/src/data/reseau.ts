@@ -28,9 +28,8 @@ export const RESEAU = {
 } as const;
 
 export const CONTACT = {
-  /** Art. 4 — siège. */
-  adresse: 'Cotonou, 13ᵉ arrondissement, quartier Agla Akplomey',
-  departement: 'Littoral, République du Bénin',
+  adresse: 'Abomey-Calavi, IITA, à 200 m derrière le complexe scolaire Camara Laye',
+  departement: 'département de l’Atlantique',
   postale: '02 BP 591, Cotonou',
   telephone: '+229 01 96 96 80 36',
   /** Forme composable d'un href tel: — pas d'espaces. */

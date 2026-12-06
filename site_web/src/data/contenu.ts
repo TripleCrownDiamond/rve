@@ -97,7 +97,15 @@ function charger(): Contenu {
     if (!brut) return CONTENU_DEFAUT;
     // Fusion superficielle : une clé ajoutée au code après une sauvegarde
     // doit apparaître, sans quoi le site perdrait une rubrique entière.
-    return { ...CONTENU_DEFAUT, ...(JSON.parse(brut) as Partial<Contenu>) };
+    const sauvegarde = JSON.parse(brut) as Partial<Contenu>;
+    if (sauvegarde.contact?.adresse === 'Cotonou, 13ᵉ arrondissement, quartier Agla Akplomey') {
+      sauvegarde.contact = {
+        ...sauvegarde.contact,
+        adresse: CONTACT.adresse,
+        departement: CONTACT.departement,
+      };
+    }
+    return { ...CONTENU_DEFAUT, ...sauvegarde };
   } catch {
     return CONTENU_DEFAUT;
   }

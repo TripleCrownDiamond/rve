@@ -68,7 +68,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenContact })
 
               <div data-scroll="right" className="rve-gsap-icon flex items-start gap-3 text-xs sm:text-sm text-ink-soft">
                 <MapPin className="w-4 h-4 text-rve-red shrink-0 mt-0.5" />
-                <span>{contact.adresse}, département du Littoral</span>
+                <span>{contact.adresse}, {contact.departement}</span>
               </div>
 
               <div data-scroll="right" className="rve-gsap-icon flex items-center gap-3 text-xs sm:text-sm text-ink-soft">

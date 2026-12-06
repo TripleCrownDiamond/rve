@@ -9,6 +9,7 @@ import { PageHeader, PageBody } from '../components/PageHeader';
 import { PageIntrouvable } from './Domaines';
 import { Lignes, Tache } from '../components/Decor';
 import { CollegesSection } from '../components/CollegesSection';
+import { PlanStrategiqueSection } from '../components/PlanStrategiqueSection';
 import {
   Bouton,
   Carte,
@@ -354,5 +355,7 @@ export const PageReseau: React.FC = () => (
         ))}
       </Grille>
     </PageBody>
+
+    <PlanStrategiqueSection />
   </>
 );

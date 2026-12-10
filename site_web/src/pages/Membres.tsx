@@ -141,7 +141,9 @@ export const PageMembre: React.FC<{ id: string }> = ({ id }) => {
             </Encadre>
             <Encadre titre="Contacter l’organisation" className="mt-6">
               <div className="flex flex-col gap-3 text-sm break-words">
-                {org.email && <a className="text-rve-green-ink underline" href={`mailto:${org.email}`}>{org.email}</a>}
+                {[org.email, org.secondaryEmail].filter(Boolean).map((email) => (
+                  <a key={email} className="text-rve-green-ink underline" href={`mailto:${email}`}>{email}</a>
+                ))}
                 {org.phone && <a className="text-rve-green-ink underline" href={`tel:${org.phone.replace(/[^+\d]/g, '')}`}>{org.phone}</a>}
                 {org.website && <a className="text-rve-green-ink underline" href={org.website} target="_blank" rel="noopener noreferrer">Site officiel ↗</a>}
                 {org.socials?.map((s) => <a key={s.label} className="text-rve-green-ink underline" href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>)}

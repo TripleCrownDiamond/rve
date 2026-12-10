@@ -85,6 +85,7 @@ export interface MemberOrg {
   zone?: string;
   address?: string;
   email?: string;
+  secondaryEmail?: string;
   phone?: string;
   website?: string;
   socials?: { label: string; url: string }[];
@@ -176,11 +177,26 @@ export const MEMBER_ORGANIZATIONS: MemberOrg[] = [
   },
   {
     id: 'frh',
-    name: 'Fondation Reine HANGBE',
+    name: 'Fondation Reine Hangbe',
     shortName: 'FRH',
     category: 'Organisation Membre',
-    description: 'La fiche de présentation de cette organisation est en cours de collecte.',
-    focus: 'À renseigner par l’organisation', email: 'reinehangbefondation@gmail.com',
+    description: 'Depuis 2005, cette ONG à but non lucratif, majoritairement composée de femmes leaders, défend les droits des filles et des femmes et œuvre à l’amélioration de leur situation socioéconomique. Elle mène notamment le programme Femmes d’exception et anime une bibliothèque mobile, le Bibliobus.',
+    focus: 'Lutte contre les violences et les discriminations, santé sexuelle et reproductive, accès à une éducation publique inclusive et gratuite, leadership féminin, éducation aux droits humains et à la citoyenneté, reconnaissance historique de la Reine Hangbe et restauration de son palais',
+    zone: 'Ouémé, Plateau, Atlantique et Zou',
+    address: 'Maison 251, quartier Louho, Porto-Novo',
+    email: 'reinehangbefondation@gmail.com',
+    secondaryEmail: 'info@fondation-reinehangbe.org',
+    phone: '+229 01 62 80 25 14',
+    website: 'https://fondation-reinehangbe.org/',
+    profileComplete: true,
+    contactPerson: 'Victorine KEMONOU DJITRINOU',
+    contactRole: 'Présidente du conseil d’administration',
+    socials: [
+      { label: 'LinkedIn', url: 'https://bj.linkedin.com/company/fondation-reine-hangbe' },
+      { label: 'Instagram', url: 'https://www.instagram.com/fondation_reine_hangbe/' },
+      { label: 'YouTube', url: 'https://www.youtube.com/@fondationreinehangbe' },
+      { label: 'X', url: 'https://x.com/AssoReineHangbe' },
+    ],
     logo: <LocalLogo src="/assets/logos/frh.jpg" alt="Logo Fondation Reine Hangbe" />,
   },
   {

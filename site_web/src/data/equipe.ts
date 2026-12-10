@@ -80,7 +80,7 @@ export const ORGANES: Organe[] = [
     postes: [
       { id: 'presidente', intitule: 'Présidente', titulaire: 'Sa Majesté Adjignon GUINLITODJI NATABOU', portrait: '/assets/img/equipe/adjignon-natabou.jpg', mission: 'Garante de la bonne marche du réseau, elle le représente dans tous les actes de la vie civile, convoque et préside les sessions, et ordonne les dépenses.' },
       { id: 'vice-presidente', intitule: 'Vice-Présidente chargée du partenariat et de la mobilisation de ressources', titulaire: '', mission: 'Elle supplée la Présidente, assure la mobilisation de ressources externes, développe les partenariats et mène la veille sur les opportunités.' },
-      { id: 'secretaire-generale', intitule: 'Secrétaire Générale', titulaire: '', mission: 'Dépositaire des archives, elle tient la correspondance, prépare l’ordre du jour avec la Présidente et présente le rapport d’activités à l’Assemblée Générale.' },
+      { id: 'secretaire-generale', intitule: 'Secrétaire Générale', titulaire: 'Charlotte EZEBADA', portrait: '/assets/img/equipe/charlotte-ezebada.jpg', mission: 'Charlotte EZEBADA assure le suivi de la correspondance et la conservation des archives du Réseau. Elle prépare l’ordre du jour avec la Présidente et présente le rapport d’activités à l’Assemblée générale.' },
       { id: 'tresoriere-generale', intitule: 'Trésorière Générale', titulaire: '', mission: 'Chargée de la collecte et de la supervision des fonds, elle présente le rapport financier au Conseil d’Administration et à l’Assemblée Générale.' },
       { id: 'tresoriere-adjointe', intitule: 'Trésorière Générale Adjointe', titulaire: '', mission: 'Elle accompagne et supplée la Trésorière Générale dans ses attributions.' },
     ],
